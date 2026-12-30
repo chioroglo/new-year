@@ -11,7 +11,7 @@ type SnowflakeStyle = CSSProperties & {
 };
 
 const Snowfall = memo(function Snowfall() {
-  const [flakes] = useState<SnowflakeStyle[]>(() => Array.from({ length: 34 }, (_, index) => {
+  const [flakes] = useState<SnowflakeStyle[]>(() => Array.from({ length: 1000 }, (_, index) => {
     const laneWidth = 100 / 34;
     const duration = 18 + Math.random() * 16;
     return {
