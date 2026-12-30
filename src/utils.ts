@@ -29,7 +29,7 @@ export const ornaments = [
   { color: 'violet', symbol: '✺', label: 'Аметистовый' }
 ] as const;
 
-export const partyEmojis = ['🎄', '🎅', '🤶', '🎁', '✨', '⭐', '❄️', '☃️', '🦌', '🔔', '🍬', '🎉', '🥂', '🧦', '🕯️'] as const;
+export const partyEmojis: readonly string[] = ['🎄', '🎅', '🤶', '🎁', '✨', '⭐', '❄️', '☃️', '🦌', '🔔', '🍬', '🎉', '🥂', '🧦', '🕯️'] as const;
 
 export function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items];

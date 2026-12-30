@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 $color-text: #f5f0e8;
 $color-gold: #d3b573;
@@ -592,7 +592,12 @@ footer {
   .ornament .symbol { font-size: 22px; }
   .fortune { margin-top: 20px; padding: 17px 14px; }
   .fortune p { font-size: 23px; }
-  .fortune-gif { max-height: 68svh; }
+  .fortune-gif {
+    width: 150%;
+    max-width: none;
+    max-height: none;
+    margin-left: -25%;
+  }
   .ksyu-greeting { margin-top: 12px; font-size: 18px; }
   .year { font-size: 8px; }
   .party-emoji { font-size: calc(var(--party-size) * 0.72); }
