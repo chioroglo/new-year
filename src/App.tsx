@@ -105,7 +105,7 @@ export default function App() {
           <p className="intro">Впиши своё имя и выбери новогодний шар.<br />Внутри — послание для тебя на этот год.</p>
           <form onSubmit={begin} className="name-form">
             <label htmlFor="name">Как тебя зовут?</label>
-            <div className="input-row"><input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Твоё имя" maxLength="32" autoComplete="given-name" required /><button type="submit" aria-label="Продолжить">Продолжить <span>→</span></button></div>
+            <div className="input-row"><input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Твоё имя" maxLength={32} autoComplete="given-name" required /><button type="submit" aria-label="Продолжить">Продолжить <span>→</span></button></div>
           </form>
           <div className="tiny-note">✧　Одно желание. Один шар. Одно предсказание.　✧</div>
         </section>
