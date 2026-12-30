@@ -41,6 +41,7 @@ type PartyEmojiStyle = CSSProperties & {
 
 export default function App() {
   const giftStageRef = useRef<HTMLDivElement>(null);
+  const gifPreloadRef = useRef<HTMLImageElement | null>(null);
   const [name, setName] = useState('');
   const [giftStarted, setGiftStarted] = useState(false);
   const [gifVisible, setGifVisible] = useState(false);
@@ -56,6 +57,10 @@ export default function App() {
 
   function choose(index: number) {
     if (chosen !== null) return;
+    if (!gifPreloadRef.current) {
+      gifPreloadRef.current = new Image();
+      gifPreloadRef.current.src = `${import.meta.env.BASE_URL}xiu.gif`;
+    }
     setChosen(index);
   }
 
@@ -125,7 +130,7 @@ export default function App() {
           ) : gifVisible ? (
             <>
               <div className="fortune reveal" role="status">
-                <img className="fortune-gif" src={`${import.meta.env.BASE_URL}xiu.gif`} alt="Новогодняя анимация" />
+                <img className="fortune-gif" src={`${import.meta.env.BASE_URL}xiu.gif`} alt="Новогодняя анимация" loading="eager" decoding="async" />
                 <div className="fortune-star">✦</div>
                 <p>{predictions[chosen]}</p>
                 <div className="fortune-sign">С теплом и верой в чудо <span>✧</span></div>

@@ -1,4 +1,4 @@
-﻿export const fortunes: readonly string[] = [
+export const fortunes: readonly string[] = [
   'В этом году твой чемодан будет скучать по дому чаще, чем ты. Приготовься к путешествиям!',
   'Новая дверь откроется в твоей профессиональной жизни. За ней тебя ждёт нечто гораздо интереснее привычной работы.',
   'В твою жизнь войдёт человек, с которым вы словно были знакомы в прошлой жизни.',
@@ -32,10 +32,5 @@ export const ornaments = [
 export const partyEmojis: readonly string[] = ['🎄', '🎅', '🤶', '🎁', '✨', '⭐', '❄️', '☃️', '🦌', '🔔', '🍬', '🎉', '🥂', '🧦', '🕯️'] as const;
 
 export function shuffle<T>(items: readonly T[]): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
+  return [...items].sort(() => Math.random() - 0.5);
 }
