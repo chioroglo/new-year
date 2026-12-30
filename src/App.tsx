@@ -119,7 +119,7 @@ export default function App() {
               <span className="cap" /><span className="ball"><span className="shine" /><span className="symbol">{item.symbol}</span></span>
             </button>)}
           </div>
-          {chosen === null ? <div className="choose-hint">НАЖМИ НА ШАР, КОТОРЫЙ ТЕБЕ НРАВИТСЯ</div> : <div className="fortune reveal" role="status"><div className="fortune-star">✦</div><p>{predictions[chosen]}</p><div className="fortune-sign">С теплом и верой в чудо <span>✧</span></div><div className="ksyu-greeting">Ксю поздравляет тебя с Новым годом! <span>🎄</span></div></div>}
+          {chosen === null ? <div className="choose-hint">НАЖМИ НА ШАР, КОТОРЫЙ ТЕБЕ НРАВИТСЯ</div> : <div className="fortune reveal" role="status"><img className="fortune-gif" src={`${import.meta.env.BASE_URL}xiu.gif`} alt="Новогодняя анимация" /><div className="fortune-star">✦</div><p>{predictions[chosen]}</p><div className="fortune-sign">С теплом и верой в чудо <span>✧</span></div><div className="ksyu-greeting">Ксю поздравляет тебя с Новым годом! <span>🎄</span></div></div>}
           {chosen !== null && <button className="again" onClick={restart}>Загадаю ещё раз <span>↗</span></button>}
         </section>
       )}

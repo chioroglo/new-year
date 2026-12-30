@@ -11,3 +11,5 @@
 .author-tag{display:block;margin-top:9px;color:#d1b878;font-size:9px;letter-spacing:1.4px;font-weight:800;text-transform:none}
 @media(max-width:560px){.ksyu-greeting{font-size:18px;margin-top:12px}.author-tag{font-size:9px;margin-top:8px}.fortune{margin-top:20px}.selection-title{overflow-wrap:anywhere}.ornament{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.snowfall span{animation-duration:35s;opacity:calc(var(--flake-opacity)*.5)}.reveal{animation:none}.ornament{transition:none}}
+.fortune-gif{display:block;width:min(100%,220px);max-height:210px;object-fit:contain;margin:0 auto 12px;border-radius:8px}
+@media(max-width:560px){.fortune-gif{width:min(100%,190px);max-height:180px;margin-bottom:10px}}
