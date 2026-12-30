@@ -1,35 +1,5 @@
-import { memo, useState, type CSSProperties, type FormEvent } from 'react';
-
-const fortunes = [
-  'В новом году тебя ждёт приятная встреча, которая согреет сердце.',
-  'Смелая идея принесёт больше радости, чем ты ожидаешь.',
-  'Впереди год маленьких побед, из которых сложится большой успех.',
-  'Одна случайная улыбка станет началом хорошей истории.',
-  'Твоё терпение скоро превратится в повод для гордости.',
-  'Новый навык откроет дверь к неожиданным возможностям.',
-  'В этом году у тебя будет больше поводов сказать: «Вот это удача!»',
-  'Тёплый разговор поможет найти ответ на важный вопрос.',
-  'Путешествие или прогулка подарит вдохновение и новые силы.',
-  'Тебя ждёт приятный сюрприз от человека, который о тебе помнит.',
-  'Самое доброе решение года — чаще выбирать то, что радует тебя.',
-  'Дела, которые казались сложными, начнут складываться легко.',
-  'В новом году рядом окажутся люди, с которыми можно быть собой.',
-  'Твоя искренность вернётся к тебе теплом и благодарностью.',
-  'Один новый шанс поможет приблизиться к давней мечте.',
-  'Впереди много поводов смеяться — не пропускай ни одного.',
-  'Хорошая новость придёт именно тогда, когда она будет нужна.',
-  'Этот год принесёт больше уюта, спокойствия и счастливых вечеров.',
-  'Твой талант заметят — не стесняйся показывать, что умеешь.',
-  'В новом году начнётся что-то прекрасное. Доверься этому началу.'
-];
-
-const ornaments = [
-  { color: 'ruby', symbol: '✦', label: 'Рубиновый' },
-  { color: 'gold', symbol: '✧', label: 'Золотой' },
-  { color: 'ice', symbol: '❄', label: 'Ледяной' },
-  { color: 'emerald', symbol: '✷', label: 'Изумрудный' },
-  { color: 'violet', symbol: '✺', label: 'Аметистовый' }
-];
+import { memo, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { fortunes, ornaments, partyEmojis, shuffle } from './utils';
 
 type SnowflakeStyle = CSSProperties & {
   '--flake-left': string;
@@ -60,17 +30,21 @@ const Snowfall = memo(function Snowfall() {
     </div>
   );
 });
-function shuffle<T>(items: readonly T[]): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
+type PartyEmojiStyle = CSSProperties & {
+  '--party-x': string;
+  '--party-y': string;
+  '--party-dx': string;
+  '--party-dy': string;
+  '--party-delay': string;
+  '--party-size': string;
+};
 
 export default function App() {
+  const giftStageRef = useRef<HTMLDivElement>(null);
   const [name, setName] = useState('');
+  const [giftStarted, setGiftStarted] = useState(false);
+  const [gifVisible, setGifVisible] = useState(false);
+  const [party, setParty] = useState<PartyEmojiStyle[]>([]);
   const [started, setStarted] = useState(false);
   const [chosen, setChosen] = useState<number | null>(null);
   const [predictions] = useState(() => shuffle(fortunes));
@@ -85,6 +59,31 @@ export default function App() {
     setChosen(index);
   }
 
+  function openGift(event: ReactMouseEvent<HTMLButtonElement>) {
+    if (giftStarted) return;
+    const bounds = giftStageRef.current?.getBoundingClientRect();
+    if (!bounds) return;
+
+    const originX = event.clientX - bounds.left;
+    const originY = event.clientY - bounds.top;
+    const burst = Array.from({ length: 42 }, (): PartyEmojiStyle => {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 90 + Math.random() * 380;
+      return {
+        '--party-x': `${originX}px`,
+        '--party-y': `${originY}px`,
+        '--party-dx': `${Math.cos(angle) * distance}px`,
+        '--party-dy': `${Math.sin(angle) * distance}px`,
+        '--party-delay': `${Math.random() * 180}ms`,
+        '--party-size': `${24 + Math.random() * 34}px`
+      };
+    });
+
+    setParty(burst);
+    setGiftStarted(true);
+    window.setTimeout(() => setGifVisible(true), 1700);
+    window.setTimeout(() => setParty([]), 2300);
+  }
   function restart() {
     setChosen(null);
     setStarted(false);
@@ -113,14 +112,36 @@ export default function App() {
         <section className="selection card">
           <div className="eyebrow"><span /> ПОСЛУШАЙ СВОЮ ИНТУИЦИЮ <span /></div>
           <h1 className="selection-title">{chosen === null ? <>Выбери свой<br /><em>новогодний шар</em></> : <>Твоё предсказание,<br /><em>{name.trim()}</em></>}</h1>
-          <p className="intro">{chosen === null ? 'Не раздумывай долго — какой шар притягивает взгляд?' : 'Пусть это доброе послание останется с тобой.'}</p>
-          <div className="ornaments" aria-label="Выбери один из пяти шаров">
-            {ornaments.map((item, index) => <button key={item.color} className={`ornament ${item.color} ${chosen === index ? 'selected' : ''} ${chosen !== null && chosen !== index ? 'dimmed' : ''}`} onClick={() => choose(index)} disabled={chosen !== null} aria-label={`${item.label} новогодний шар`}>
-              <span className="cap" /><span className="ball"><span className="shine" /><span className="symbol">{item.symbol}</span></span>
-            </button>)}
-          </div>
-          {chosen === null ? <div className="choose-hint">НАЖМИ НА ШАР, КОТОРЫЙ ТЕБЕ НРАВИТСЯ</div> : <div className="fortune reveal" role="status"><img className="fortune-gif" src={`${import.meta.env.BASE_URL}xiu.gif`} alt="Новогодняя анимация" /><div className="fortune-star">✦</div><p>{predictions[chosen]}</p><div className="fortune-sign">С теплом и верой в чудо <span>✧</span></div><div className="ksyu-greeting">Ксю поздравляет тебя с Новым годом! <span>🎄</span></div></div>}
-          {chosen !== null && <button className="again" onClick={restart}>Загадаю ещё раз <span>↗</span></button>}
+          <p className="intro">{chosen === null ? 'Не раздумывай долго — какой шар притягивает взгляд?' : gifVisible ? 'Пусть это доброе послание останется с тобой.' : 'Ты выбрал свой шар — теперь открой подарок!'}</p>
+          {chosen === null ? (
+            <>
+              <div className="ornaments" aria-label="Выбери один из пяти шаров">
+                {ornaments.map((item, index) => <button key={item.color} className={`ornament ${item.color}`} onClick={() => choose(index)} aria-label={`${item.label} новогодний шар`}>
+                  <span className="cap" /><span className="ball"><span className="shine" /><span className="symbol">{item.symbol}</span></span>
+                </button>)}
+              </div>
+              <div className="choose-hint">НАЖМИ НА ШАР, КОТОРЫЙ ТЕБЕ НРАВИТСЯ</div>
+            </>
+          ) : gifVisible ? (
+            <>
+              <div className="fortune reveal" role="status">
+                <img className="fortune-gif" src={`${import.meta.env.BASE_URL}xiu.gif`} alt="Новогодняя анимация" />
+                <div className="fortune-star">✦</div>
+                <p>{predictions[chosen]}</p>
+                <div className="fortune-sign">С теплом и верой в чудо <span>✧</span></div>
+                <div className="ksyu-greeting">Ксю поздравляет тебя с Новым годом! <span>🎄</span></div>
+              </div>
+              <button className="again" onClick={restart}>Загадаю ещё раз <span>↗</span></button>
+            </>
+          ) : (
+            <div className="gift-stage" ref={giftStageRef}>
+              <button className={`gift-button ${giftStarted ? 'gift-opening' : ''}`} onClick={openGift} disabled={giftStarted} aria-label="Открыть новогодний подарок">
+                <span className="gift-emoji" aria-hidden="true">🎁</span>
+                <span className="gift-label">{giftStarted ? 'СЮРПРИЗ УЖЕ ЛЕТИТ!' : 'НАЖМИ НА МЕНЯ!'}</span>
+              </button>
+              {party.map((emoji, index) => <span key={index} className="party-emoji" style={emoji} aria-hidden="true">{partyEmojis[index % partyEmojis.length]}</span>)}
+            </div>
+          )}
         </section>
       )}
       <footer>СОЗДАНО ДЛЯ МАЛЕНЬКОГО НОВОГОДНЕГО ЧУДА <span>✦</span><span className="author-tag">by kottnuar</span></footer>
